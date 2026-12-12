@@ -75,4 +75,10 @@ public class Student {
     public boolean isHonors(){
         return this.gpa >= 3.5;
     }
+
+    @Override
+    public String toString(){
+        return "Student{id='" + id + "', name='" + name + "', major='" + major +
+                "', gpa=" + gpa + ", credits=" + credits + ", honors=" + isHonors() + "}";
+    }
 }
