@@ -44,7 +44,11 @@ public class Student {
     }
 
     public void setGpa(double gpa) {
-        this.gpa = gpa;
+        if (gpa >= 0.0 && gpa <= 4.0) {
+            this.gpa = gpa;
+        } else {
+            System.out.println("Invalid GPA: must be between 0.0 and 4.0");
+        }
     }
 
     public int getCredits() {
@@ -52,6 +56,23 @@ public class Student {
     }
 
     public void setCredits(int credits) {
-        this.credits = credits;
+        if (credits >= 0){
+            this.credits = credits;
+        } else {
+            System.out.println("Invalid credits: cannot be negative");
+        }
+    }
+    public void addCredits(int c){
+        if (c>0){
+            this.credits += c;
+        } else {
+            System.out.println("Credits to add must be positive");
+        }
+    }
+    public void updateGPA(double newGPA){
+        setGpa(newGPA);
+    }
+    public boolean isHonors(){
+        return this.gpa >= 3.5;
     }
 }
