@@ -56,4 +56,17 @@ public class Course {
         return top;
     }
 
+    @Override
+    public  String toString(){
+        int enrolled = 0;
+        for (Student s: students){
+            if (s!= null){
+                enrolled++;
+            }
+        }
+        return "Course{courseName='" + courseName + "' , instructor='" + instructor +
+                "', enrolled=" + enrolled + "/" + students.length +
+                ", averageGPA=" + averageGPA() + "}";
+
+    }
 }
