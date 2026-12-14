@@ -19,20 +19,23 @@ public class Course {
     public Student[] getStudents(){
         return students;
     }
-    public void addStudent(Student s){
+    public void addStudent(Student s, int index){
         if (s == null) {
             System.out.println("Cannot add null student");
             return;
         }
-        for (int i = 0; i< students.length; i++){
-            if (students[i] == null){
-                students[i] = s;
-                return;
+        if (index < 0 || index >= students.length){
+            System.out.println("Invalid index");
+            return;
             }
+        if (students[index] != null){
+            System.out.println("This position is already occupied");
+            return;
         }
-        System.out.println("Course is full: cannot add student " + s.getName());
+        students[index] = s;
+
     }
-    public double averageGPA(){
+    public double courseAverageGPA(){
         double sum = 0.0;
         int count = 0;
         for (Student s: students){
@@ -44,7 +47,7 @@ public class Course {
         return count == 0 ? 0.0: sum/count ;
     }
 
-    public  Student getTopStudent(){
+    public Student highestCreditStudent(){
         Student top = null;
         for (Student s: students){
             if (s!= null){
@@ -57,7 +60,7 @@ public class Course {
     }
 
     @Override
-    public  String toString(){
+    public String toString(){
         int enrolled = 0;
         for (Student s: students){
             if (s!= null){
@@ -66,7 +69,7 @@ public class Course {
         }
         return "Course{courseName='" + courseName + "' , instructor='" + instructor +
                 "', enrolled=" + enrolled + "/" + students.length +
-                ", averageGPA=" + averageGPA() + "}";
+                ", averageGPA=" + courseAverageGPA() + "}";
 
     }
 }
